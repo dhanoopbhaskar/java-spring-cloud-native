@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: order-service
+  kafka:
+    bootstrap-servers: strimzi-kafka-bootstrap.kafka.svc.cluster.local:9092
+  datasource:
+    url: jdbc:h2:mem:orderdb
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus,info
+  tracing:
+    sampling:
+      probability: 1.0
